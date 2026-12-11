@@ -1,0 +1,59 @@
+{
+  "tabs": { "feed": "Fil", "contest": "Concours", "post": "Publier", "nearby": "Autour", "profile": "Profil" },
+  "common": { "cancel": "Annuler", "error": "Oups", "you": "Toi", "send": "Envoyer", "loading": "Chargement…", "level": "Niveau", "lvl": "Niv." },
+  "time": { "justNow": "à l’instant", "hoursAgo": "il y a {{n}} h", "daysAgo": "il y a {{n}} j" },
+  "auth": {
+    "tagline": "La communauté des tatoué·e·s",
+    "email": "E-mail", "password": "Mot de passe", "username": "Pseudo (a-z, 0-9, . _)",
+    "signIn": "Se connecter", "signUp": "Créer un compte",
+    "toSignUp": "Pas encore de compte ? Inscris-toi", "toSignIn": "Déjà inscrit·e ? Connecte-toi",
+    "checkEmail": "Vérifie ta boîte mail pour confirmer ton compte.",
+    "demo": "Démo locale : alex@demo.inkmate.app / demo1234"
+  },
+  "feed": {
+    "likes": "{{count}} j’aime", "seeComments": "Voir les {{count}} commentaires", "vote": "Voter", "inContest": "Concours",
+    "bannerTitle": "Concours de la semaine", "bannerSub": "Thème : {{theme}}", "bannerGo": "Voter", "empty": "Aucune publication pour l’instant."
+  },
+  "contest": {
+    "title": "Concours de la semaine", "theme": "Thème : {{theme}}", "endsIn": "Fin du vote dans",
+    "d": "jours", "h": "heures", "m": "min", "s": "sec",
+    "duel": "Duel", "duelSub": "Touche le tatouage que tu préfères. +3 XP par vote.",
+    "duelDone": "Tu as départagé tous les duels disponibles ! Reviens plus tard pour de nouveaux participants 🔥",
+    "leaderboard": "Classement du concours", "members": "Top membres", "wins": "{{count}} votes",
+    "submit": "Inscrire mon tatouage", "none": "Aucun concours en cours. Le prochain arrive bientôt !",
+    "prizes": "Récompenses", "prize1": "🥇 Badge Champion + 1000 XP", "prize2": "🥈 500 XP", "prize3": "🥉 250 XP"
+  },
+  "post": {
+    "title": "Nouvelle publication", "pick": "Choisir une photo", "camera": "Prendre une photo", "orDemo": "Ou un motif de démo :",
+    "caption": "Raconte l’histoire de ce tatouage…", "tags": "#fineline #floral #blackwork",
+    "enter": "Participer au concours « {{theme}} »", "publish": "Publier (+20 XP)", "published": "Publié ! 🎉",
+    "needImage": "Choisis une photo ou un motif."
+  },
+  "comments": { "title": "Commentaires", "placeholder": "Ajouter un commentaire…", "empty": "Sois le premier à commenter ✍️" },
+  "nearby": {
+    "title": "Rencontres dans la rue", "sub": "Repère les personnes tatouées autour de toi qui sont ouvertes à la discussion, et brise la glace.",
+    "meetMode": "Mode rencontre", "on": "Visible par les personnes proches", "off": "Invisible — active-le pour apparaître sur le radar",
+    "list": "À proximité et ouverts à la discussion", "empty": "Personne en mode rencontre autour de toi pour l’instant.",
+    "permission": "Sans accès à ta position, le radar ne peut pas fonctionner.",
+    "safety": "Ta position est arrondie (±100 m), jamais affichée en direct, et effacée dès que tu désactives le mode rencontre. Tu peux bloquer ou signaler n’importe qui. Retrouve-toi dans des lieux publics.",
+    "wave": "Saluer 👋", "refresh": "Actualiser"
+  },
+  "user": {
+    "follow": "Suivre", "following": "Abonné·e", "message": "Message", "icebreakers": "💡 Brise-glace",
+    "ice0": "J’adore ton tatouage ! Qui l’a réalisé ?", "ice1": "Il t’a demandé combien de séances ?",
+    "ice2": "On s’est croisés tout à l’heure, ton tattoo m’a tapé dans l’œil 👀", "ice3": "Tu connais un bon studio dans le coin ?",
+    "waveMsg": "👋 Salut ! Je t’ai vu·e sur le radar, j’adore ton style !",
+    "artist": "Tatoueur·se", "more": "Plus d’options", "block": "Bloquer", "report": "Signaler",
+    "blocked": "Utilisateur bloqué.", "reported": "Merci, notre équipe va examiner ce signalement.",
+    "reportReason": "Comportement inapproprié"
+  },
+  "messages": { "title": "Messages", "empty": "Aucune conversation. Va dans « Autour » pour aborder quelqu’un !", "placeholder": "Écris un message…" },
+  "profile": {
+    "posts": "Publis", "followers": "Abonnés", "votes": "Votes", "badges": "Badges", "myInk": "Mes tatouages",
+    "nextLevel": "{{n}} XP avant le niveau {{l}}", "streak": "🔥 {{count}} jours", "settings": "Réglages",
+    "language": "Langue", "switchLang": "Français → English", "signOut": "Se déconnecter", "quests": "Défis du jour"
+  },
+  "quests": { "title": "Défis du jour", "sub": "Complète les défis pour gagner de l’XP. Ils se renouvellent chaque jour.", "claim": "Récupérer +{{xp}}", "claimed": "✓ Récupéré" },
+  "xp": { "gain": "+{{n}} XP", "levelUp": "🎉 Niveau {{l}} : {{title}} !", "daily": "Bon retour ! Série de {{count}} jour(s) · +{{n}} XP 🔥" },
+  "levels": ["Novice", "Apprenti·e", "Encré·e", "Collectionneur·se", "Artiste", "Maître", "Légende"]
+}

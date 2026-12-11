@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inkmate — maquette v0.1</title>
+<style>
+:root{--bg:#0e0d0f;--card:#17151a;--card2:#211e24;--line:#2d2930;--txt:#f3eee9;--mut:#9a9298;--acc:#e8453c;--acc2:#ff7a59;--gold:#f2b84b;--grn:#3ccf8e;--blue:#5aa9ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(circle at 30% 20%,#1d1418,#050505 70%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--txt);display:flex;justify-content:center;align-items:center;min-height:100vh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:var(--txt)}
+.phone{width:390px;height:844px;background:var(--bg);border-radius:46px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 11px #1b1b1d,0 0 0 13px #333,0 40px 90px rgba(0,0,0,.7)}
+@media(max-width:500px){body{display:block}.phone{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+.notch{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:13px;font-weight:600}
+@media(max-width:500px){.notch{display:none}}
+header{flex:none;display:flex;align-items:center;gap:8px;padding:8px 14px 10px;border-bottom:1px solid var(--line)}
+.logo{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:25px;letter-spacing:-.5px;flex:1;cursor:pointer}
+.logo span{color:var(--acc)}
+.chip{display:flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:600;position:relative}
+.chip .dot{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+.iconbtn{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;position:relative}
+.iconbtn:hover{background:var(--card2)}
+.badge-n{position:absolute;top:1px;right:0;background:var(--acc);font-size:10px;font-weight:700;border-radius:10px;padding:1px 5px}
+.lang{font-size:11px;font-weight:800;border:1px solid var(--line);border-radius:8px;padding:4px 6px;letter-spacing:.5px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+nav{flex:none;display:flex;justify-content:space-around;align-items:center;border-top:1px solid var(--line);padding:8px 6px 22px;background:var(--bg)}
+@media(max-width:500px){nav{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mut);width:64px}
+nav button.on{color:var(--txt)}
+nav .plus{width:48px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff}
+svg.i{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.i.f{fill:currentColor}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none;position:relative}
+.av.ring{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--grn)}
+.av.story{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+/* stories */
+.stories{display:flex;gap:14px;padding:12px 14px;overflow-x:auto;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story-it{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--mut);width:64px;flex:none;cursor:pointer}
+.story-it span{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* banner */
+.banner{margin:4px 14px 12px;border-radius:18px;padding:14px;background:linear-gradient(120deg,#3a1418,#1f1420 60%,#2b1d0e);border:1px solid #4a2a2a;display:flex;gap:12px;align-items:center;cursor:pointer}
+.banner .big{font-size:32px}
+.banner b{display:block;font-size:15px}
+.banner small{color:#d8c3b5;font-size:12px}
+.banner .go{margin-left:auto;background:var(--gold);color:#1a1414;font-weight:700;font-size:12px;border-radius:20px;padding:7px 12px;white-space:nowrap}
+/* posts */
+.post{border-bottom:1px solid var(--line);padding-bottom:10px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.phi{flex:1;display:flex;flex-direction:column;line-height:1.25;cursor:pointer}
+.phi b{font-size:14px}
+.phi small{color:var(--mut);font-size:12px}
+.pro{font-size:9px;font-weight:800;background:var(--blue);color:#06121f;border-radius:4px;padding:1px 4px;margin-left:5px;vertical-align:2px}
+.tag-contest{font-size:11px;background:#3a2a10;color:var(--gold);border-radius:12px;padding:4px 8px;font-weight:600}
+.media{aspect-ratio:1/1;width:100%;position:relative;overflow:hidden;background:#222;cursor:pointer;user-select:none}
+.media svg,.media img{width:100%;height:100%;display:block;object-fit:cover}
+.burst{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:0;pointer-events:none}
+.burst svg{width:110px;height:110px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.5))}
+.burst.go{animation:burst .8s ease}
+@keyframes burst{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.15)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+.acts{display:flex;align-items:center;gap:4px;padding:6px 8px 0}
+.acts>button{padding:6px;border-radius:50%}
+.acts>button.on{color:var(--acc)}
+.votebtn{margin-left:auto;border-radius:20px!important;padding:6px 12px!important;background:var(--card2);display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600}
+.votebtn svg{width:18px;height:18px}
+.votebtn.on{color:var(--gold)!important}
+.pb{padding:4px 14px;font-size:14px;line-height:1.4}
+.pb p{margin:3px 0}
+.pb .tags{color:var(--blue)}
+.pb a{color:var(--mut);cursor:pointer;display:block;margin:3px 0}
+.pb small{color:var(--mut);font-size:11px}
+.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.3)}}
+/* sections */
+.sec{padding:14px}
+.h2{font-size:20px;font-weight:800;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:700;border-radius:14px;padding:12px 16px;font-size:14px;width:100%}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.sm{width:auto;padding:8px 12px;font-size:13px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default}
+.mut{color:var(--mut)}
+/* contest */
+.cd{display:flex;gap:6px;margin:10px 0 2px}
+.cd div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center;min-width:52px}
+.cd b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.cd small{font-size:10px;color:var(--mut)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.duel .media{border-radius:16px;aspect-ratio:3/4}
+.duel .who{position:absolute;left:8px;bottom:8px;font-size:12px;font-weight:600;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:10px;backdrop-filter:blur(4px)}
+.duel .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;background:rgba(0,0,0,.45);opacity:0;transition:.25s}
+.duel .show .pct{opacity:1}
+.duel .win{outline:3px solid var(--gold)}
+.vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--gold);z-index:2;pointer-events:none}
+.lb{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.lb:last-child{border:0}
+.lb .rk{width:24px;text-align:center;font-weight:800;color:var(--mut)}
+.lb .th{width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none}
+.lb .th svg,.lb .th img{width:100%;height:100%;object-fit:cover}
+.lb .nm{flex:1;font-size:14px}
+.lb .nm small{display:block;color:var(--mut);font-size:12px}
+.lb .sc{font-weight:700;color:var(--gold);font-size:14px}
+.lb.me{background:#2a1d14;border-radius:10px;padding:8px 6px}
+.prize{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.prize div{flex:none;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px}
+/* nearby */
+.toggle{width:50px;height:30px;border-radius:20px;background:#3a353d;position:relative;transition:.2s;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--grn)}
+.toggle.on::after{left:23px}
+.radar{width:300px;height:300px;margin:6px auto 10px;border-radius:50%;position:relative;background:radial-gradient(circle,#13261d 0,#0f1712 60%,#0e0d0f 72%)}
+.radar .rg{position:absolute;border:1px solid rgba(60,207,142,.25);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.radar .sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(60,207,142,.35),transparent 25%);animation:spin 3.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.radar .meDot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(232,69,60,.25)}
+.radar .pd{position:absolute;transform:translate(-50%,-50%);cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.radar .lbl{position:absolute;color:rgba(60,207,142,.7);font-size:10px;left:50%;transform:translateX(-50%)}
+.person{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.person:last-child{border:0}
+.person .inf{flex:1;min-width:0}
+.person .inf b{font-size:14px}
+.person .inf small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dist{font-size:12px;color:var(--grn);font-weight:700;white-space:nowrap}
+.safety{font-size:12px;color:var(--mut);background:var(--card2);border-radius:12px;padding:10px;line-height:1.45;display:flex;gap:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pill{background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:12px}
+.ice{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:6px}
+.ice:hover{border-color:var(--acc)}
+/* profile */
+.prof{display:flex;gap:16px;align-items:center;padding:16px 14px 8px}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:17px}
+.stats small{color:var(--mut);font-size:12px}
+.bar{height:10px;background:var(--card2);border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc2));border-radius:10px;transition:width .6s}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bdg{text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 4px;font-size:10.5px;line-height:1.25;cursor:pointer}
+.bdg .e{font-size:26px;display:block;margin-bottom:4px}
+.bdg.lock{opacity:.35;filter:grayscale(1)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid>div{aspect-ratio:1;overflow:hidden;cursor:pointer;position:relative}
+.grid svg,.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid .tr{position:absolute;top:4px;right:4px;font-size:13px}
+/* messages */
+.conv{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer}
+.conv:hover{background:var(--card)}
+.conv .inf{flex:1;min-width:0}
+.conv small{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.chat{display:flex;flex-direction:column;height:100%}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
+.bub{max-width:75%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.35}
+.bub.me{align-self:flex-end;background:linear-gradient(135deg,var(--acc),var(--acc2));border-bottom-right-radius:5px}
+.bub.them{align-self:flex-start;background:var(--card2);border-bottom-left-radius:5px}
+.typing{align-self:flex-start;color:var(--mut);font-size:12px;padding:4px 8px}
+.composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.composer input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:10px 14px;outline:none}
+.composer button{width:42px;height:42px;border-radius:50%;background:var(--acc);display:grid;place-items:center;flex:none}
+.composer svg{width:20px;height:20px}
+/* sheet */
+.overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.overlay.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--card);border-radius:24px 24px 0 0;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.sheet .grab{width:40px;height:5px;border-radius:4px;background:#444;margin:8px auto 4px;flex:none}
+.sheet .sc{overflow-y:auto;padding:6px 16px 26px}
+.sheet h3{font-size:18px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.upload{display:block;border:2px dashed var(--line);border-radius:16px;aspect-ratio:1;overflow:hidden;cursor:pointer;position:relative;margin-bottom:10px}
+.upload input{display:none}
+.upload svg,.upload img{width:100%;height:100%;object-fit:cover;display:block}
+.upload .hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);border-radius:20px;padding:6px 12px;font-size:12px;white-space:nowrap}
+.designs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.designs div{width:58px;height:58px;flex:none;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent}
+.designs div.on{border-color:var(--acc)}
+.designs svg{width:100%;height:100%}
+.field{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px;outline:none;resize:none}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;margin:4px 0 14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.cm{display:flex;gap:10px;padding:8px 0;font-size:14px;line-height:1.35}
+.cm b{margin-right:4px}
+.quest{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.quest:last-child{border:0}
+.quest .e{font-size:24px;width:36px;text-align:center}
+.quest .inf{flex:1}
+.quest .inf div{font-size:14px;font-weight:600}
+.quest .bar{height:6px;margin:6px 0 0}
+.xpb{font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
+.week{display:flex;justify-content:space-between;margin:12px 0}
+.week div{width:38px;text-align:center;font-size:11px;color:var(--mut)}
+.week span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--card2);border:1px solid var(--line);margin-bottom:4px;font-size:16px}
+.week .done span{background:linear-gradient(135deg,var(--gold),var(--acc2));border:0}
+.week .today span{outline:2px solid var(--gold);outline-offset:2px}
+/* toast */
+.toasts{position:absolute;top:92px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:40;pointer-events:none}
+.toast{background:#262228;border:1px solid var(--line);border-radius:20px;padding:9px 14px;font-size:13px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:tin .3s ease,tout .3s ease 2.4s forwards;max-width:90%;text-align:center}
+.toast.xp{background:#2e2410;color:var(--gold);border-color:#5a4416}
+.toast.lv{background:linear-gradient(135deg,var(--acc),var(--gold));color:#fff;font-size:15px;padding:12px 18px}
+@keyframes tin{from{opacity:0;transform:translateY(-12px)}}
+@keyframes tout{to{opacity:0;transform:translateY(-12px)}}
+.empty{text-align:center;color:var(--mut);padding:40px 20px;font-size:14px;line-height:1.5}
+.empty .e{font-size:44px;display:block;margin-bottom:8px}
+.demo{position:fixed;left:16px;bottom:16px;font-size:12px;color:#777;max-width:260px;line-height:1.4}
+@media(max-width:900px){.demo{display:none}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoNote"></div>
+<div class="phone" id="phone">
+  <div class="notch"><span id="clock">9:41</span><span>●●● 5G ▮</span></div>
+  <header id="hdr"></header>
+  <main id="main"></main>
+  <nav id="nav"></nav>
+  <div class="overlay" id="ov" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div class="sc" id="sheetC"></div></div>
+  <div class="toasts" id="toasts"></div>
+</div>
+
+<script>
+/* =========================================================
+   INKMATE — maquette v0.1 (HTML/JS standalone)
+   Nom de code provisoire. Données fictives, stockage local.
+   ========================================================= */
+
+/* ---------- i18n ---------- */
+const T={
+fr:{feed:'Fil',contest:'Concours',nearby:'Autour',profile:'Profil',messages:'Messages',post:'Publier',
+likes:'j’aime',seeComments:'Voir les {n} commentaires',vote:'Voter',voted:'Voté',inContest:'Concours',
+justNow:'à l’instant',hAgo:'il y a {n} h',dAgo:'il y a {n} j',
+bannerT:'Concours de la semaine',bannerS:'Thème : {th} · {n} participants',bannerGo:'Voter',
+theme:'Encre d’hiver',endsIn:'Fin du vote dans',d:'jours',h:'heures',m:'min',s:'sec',
+duelT:'Duel',duelS:'Touche le tatouage que tu préfères. +3 XP par vote.',duelDone:'Tu as voté pour tous les duels du jour ! Reviens demain pour de nouveaux matchs 🔥',
+lbT:'Classement du concours',lbMembers:'Top membres de la semaine',submitMine:'Inscrire mon tatouage',
+prizes:'Récompenses',prize1:'🥇 Badge Légende + mise en avant 7 j',prize2:'🥈 500 XP',prize3:'🥉 250 XP',prize4:'🎟️ Bon -20 % studio partenaire',
+votesN:'{n} votes',you:'Toi',
+meetT:'Rencontres dans la rue',meetS:'Repère les personnes tatouées autour de toi qui sont ouvertes à la discussion, et brise la glace.',
+meetMode:'Mode rencontre',meetOn:'Visible par les personnes proches',meetOff:'Invisible — active-le pour apparaître sur le radar',
+nearbyList:'À proximité et ouverts à la discussion',crossed:'Croisés récemment',crossedS:'Des personnes tatouées passées près de toi. Tu as aimé un tattoo aperçu dans la rue ? Retrouve la personne ici.',
+safety:'Ta position est toujours approximative (±100 m) et jamais affichée en direct. Tu peux bloquer ou signaler n’importe qui. Rencontre-toi dans des lieux publics.',
+wave:'Saluer 👋',waved:'Salué ✓',message:'Message',follow:'Suivre',following:'Abonné·e',ice:'Brise-glace',
+ice0:'J’adore ton tatouage ! Qui l’a réalisé ?',ice1:'Il t’a demandé combien de séances ?',ice2:'On s’est croisés tout à l’heure, ton tattoo m’a tapé dans l’œil 👀',ice3:'Tu connais un bon studio dans le coin ?',
+waveMsg:'👋 Salut ! Je t’ai vu·e sur le radar, j’adore ton style !',
+activeOff:'Active le mode rencontre pour voir qui est autour de toi.',activate:'Activer le mode rencontre',
+level:'Niveau',xp:'XP',streak:'Série',days:'jours',posts:'Publis',followers:'Abonnés',votesS:'Votes',
+badges:'Badges',myInk:'Mes tatouages',settings:'Réglages',language:'Langue',reset:'Réinitialiser la démo',
+nextLevel:'{n} XP avant le niveau {l}',
+questsT:'Défis du jour',questsS:'Complète les défis pour gagner de l’XP. Ils se renouvellent chaque jour.',
+q_like:'Aimer 3 tatouages',q_vote:'Voter 5 fois au concours',q_comment:'Laisser un commentaire',q_wave:'Aborder une personne',q_post:'Publier un tatouage',
+claim:'Récupérer',claimed:'Récupéré',questDone:'Défi terminé : {q} — récupère ta récompense !',
+dailyT:'Bon retour ! 🔥',dailyS:'Série de {n} jour(s). Reviens chaque jour pour augmenter ton bonus.',dailyBtn:'Récupérer +{n} XP',
+levelUp:'🎉 Niveau {l} atteint : {t} !',badgeNew:'Nouveau badge : {b}',
+newPost:'Nouvelle publication',addPhoto:'Touche pour ajouter une photo',orDemo:'Ou choisis un motif de démo :',
+capPh:'Raconte l’histoire de ce tatouage…',tagsPh:'#fineline #floral #blackwork',enter:'Participer au concours de la semaine',publish:'Publier (+25 XP)',
+posted:'Publié ! Ton tatouage est en ligne 🎉',comments:'Commentaires',addComment:'Ajouter un commentaire…',noComments:'Sois le premier à commenter ✍️',
+shared:'Lien copié dans le presse-papiers',noConvos:'Aucune conversation. Va dans « Autour » pour aborder quelqu’un !',
+typeMsg:'Écris un message…',typing:'écrit…',
+reply0:'Merci beaucoup 😊 C’est {a} qui l’a fait !',reply1:'Haha merci ! Tu as des tattoos toi aussi ?',reply2:'Avec plaisir ! On se fait un café un de ces jours ?',reply3:'Trop sympa 🖤 Je te montre mon prochain projet si tu veux.',
+artist:'Tatoueur·se',km:'{n} km',mAway:'{n} m',
+lv:['Novice','Apprenti·e','Encré·e','Collectionneur·se','Artiste','Maître','Légende'],
+demo:'Maquette Inkmate v0.1 — données fictives, sauvegardées dans ce navigateur. Double-tape une photo pour l’aimer.'},
+en:{feed:'Feed',contest:'Contest',nearby:'Nearby',profile:'Profile',messages:'Messages',post:'Post',
+likes:'likes',seeComments:'View all {n} comments',vote:'Vote',voted:'Voted',inContest:'Contest',
+justNow:'just now',hAgo:'{n}h ago',dAgo:'{n}d ago',
+bannerT:'Contest of the week',bannerS:'Theme: {th} · {n} entries',bannerGo:'Vote',
+theme:'Winter Ink',endsIn:'Voting ends in',d:'days',h:'hours',m:'min',s:'sec',
+duelT:'Duel',duelS:'Tap the tattoo you prefer. +3 XP per vote.',duelDone:'You voted on every duel today! Come back tomorrow for new matchups 🔥',
+lbT:'Contest leaderboard',lbMembers:'Top members this week',submitMine:'Enter my tattoo',
+prizes:'Rewards',prize1:'🥇 Legend badge + 7-day feature',prize2:'🥈 500 XP',prize3:'🥉 250 XP',prize4:'🎟️ 20% off at a partner studio',
+votesN:'{n} votes',you:'You',
+meetT:'Meet on the street',meetS:'Spot tattooed people around you who are open to chat, and break the ice.',
+meetMode:'Meet mode',meetOn:'Visible to people nearby',meetOff:'Hidden — turn it on to appear on the radar',
+nearbyList:'Nearby and open to chat',crossed:'Recently crossed paths',crossedS:'Tattooed people who passed near you. Loved a tattoo you saw on the street? Find the person here.',
+safety:'Your location is always approximate (±100 m) and never shown live. You can block or report anyone. Meet in public places.',
+wave:'Wave 👋',waved:'Waved ✓',message:'Message',follow:'Follow',following:'Following',ice:'Icebreakers',
+ice0:'Love your tattoo! Who did it?',ice1:'How many sessions did it take?',ice2:'We crossed paths earlier, your tattoo caught my eye 👀',ice3:'Know a good studio around here?',
+waveMsg:'👋 Hey! Saw you on the radar, love your style!',
+activeOff:'Turn on meet mode to see who’s around you.',activate:'Turn on meet mode',
+level:'Level',xp:'XP',streak:'Streak',days:'days',posts:'Posts',followers:'Followers',votesS:'Votes',
+badges:'Badges',myInk:'My tattoos',settings:'Settings',language:'Language',reset:'Reset demo',
+nextLevel:'{n} XP to level {l}',
+questsT:'Daily challenges',questsS:'Complete challenges to earn XP. They reset every day.',
+q_like:'Like 3 tattoos',q_vote:'Vote 5 times in the contest',q_comment:'Leave a comment',q_wave:'Approach someone',q_post:'Post a tattoo',
+claim:'Claim',claimed:'Claimed',questDone:'Challenge complete: {q} — claim your reward!',
+dailyT:'Welcome back! 🔥',dailyS:'{n}-day streak. Come back every day to grow your bonus.',dailyBtn:'Claim +{n} XP',
+levelUp:'🎉 Level {l} reached: {t}!',badgeNew:'New badge: {b}',
+newPost:'New post',addPhoto:'Tap to add a photo',orDemo:'Or pick a demo design:',
+capPh:'Tell the story behind this tattoo…',tagsPh:'#fineline #floral #blackwork',enter:'Enter this week’s contest',publish:'Post (+25 XP)',
+posted:'Posted! Your tattoo is live 🎉',comments:'Comments',addComment:'Add a comment…',noComments:'Be the first to comment ✍️',
+shared:'Link copied to clipboard',noConvos:'No conversations yet. Head to “Nearby” to approach someone!',
+typeMsg:'Write a message…',typing:'typing…',
+reply0:'Thanks so much 😊 {a} did it!',reply1:'Haha thanks! Do you have tattoos too?',reply2:'Sure! Coffee sometime?',reply3:'So kind 🖤 I can show you my next project if you want.',
+artist:'Tattoo artist',km:'{n} km',mAway:'{n} m',
+lv:['Rookie','Apprentice','Inked','Collector','Artist','Master','Legend'],
+demo:'Inkmate mockup v0.1 — fictional data, saved in this browser. Double-tap a photo to like it.'}
+};
+function t(k,v){let s=T[S.lang][k];if(s===undefined)s=k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s}
+const tr=x=>typeof x==='string'?x:x[S.lang];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- icônes ---------- */
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+heart:'<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/>',
+comment:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/>',
+send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+star:'<path d="M12 2.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.8l-6.2 3.7 1.6-7.1L2 9.7l7.1-.6z"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+close:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',
+pin:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>'};
+const ico=(n,f)=>`<svg class="i${f?' f':''}" viewBox="0 0 24 24">${IC[n]}</svg>`;
+
+/* ---------- générateur d'illustrations de tatouages (SVG) ---------- */
+let gid=0;
+const DESIGNS=['rose','mandala','wave','dagger','moon','snake','geo','swallow','heart'];
+const SKINS=[['#f3cfae','#d9a47f'],['#e2ae86','#b97f58'],['#c68a5e','#8f5a37'],['#8d5a3b','#5a3722'],['#f6dbc6','#e0ae93']];
+function star4(x,y,r){return `M${x},${y-r} L${x+r/4},${y-r/4} L${x+r},${y} L${x+r/4},${y+r/4} L${x},${y+r} L${x-r/4},${y+r/4} L${x-r},${y} L${x-r/4},${y-r/4}Z`}
+function art(d,skin){
+  const [a,b]=SKINS[skin%SKINS.length];const id='sk'+(++gid);let g='';
+  const G='#2f6b3a',R='#b3262d';
+  switch(d){
+  case 'rose':g=`<g transform="translate(200,175)"><circle r="48" fill="${R}" fill-opacity=".55" stroke="none"/>
+   <path d="M0,-40 C30,-40 40,-10 25,10 C10,30 -25,25 -30,0 C-35,-25 -15,-45 10,-38"/><path d="M-5,-20 C10,-25 20,-10 10,0 C0,10 -15,5 -12,-8"/>
+   <path d="M-50,-10 C-60,30 -30,55 0,50 C35,48 60,25 50,-15"/><path d="M-50,-10 C-45,-50 -10,-65 25,-55 C50,-45 58,-30 50,-15"/>
+   <path d="M0,50 C0,90 -5,130 -10,175"/><path d="M-4,95 C-40,85 -60,100 -72,118 C-45,122 -20,112 -4,95Z" fill="${G}" fill-opacity=".55"/>
+   <path d="M-7,130 C25,115 50,122 62,135 C35,145 10,143 -7,130Z" fill="${G}" fill-opacity=".55"/></g>`;break;
+  case 'mandala':{let p='';for(let i=0;i<12;i++)p+=`<path d="M0,-20 C18,-50 18,-85 0,-115 C-18,-85 -18,-50 0,-20Z" transform="rotate(${i*30})"/><circle cy="-130" r="4" transform="rotate(${i*30+15})" fill="#1a1414"/>`;
+   g=`<g transform="translate(200,200)">${p}<circle r="20"/><circle r="9" fill="#1a1414"/><circle r="62" stroke-dasharray="3 7"/><circle r="145" stroke-width="1.5"/></g>`;}break;
+  case 'wave':g=`<circle cx="300" cy="105" r="42" fill="${R}" fill-opacity=".7" stroke="none"/>
+   <path d="M20,300 C80,300 90,200 160,190 C220,180 250,240 210,260 C180,275 170,240 195,235 L380,240 L380,400 L20,400Z" fill="#2a4f7a" fill-opacity=".45" stroke="none"/>
+   <path d="M20,300 C80,300 90,200 160,190 C220,180 250,240 210,260 C180,275 170,240 195,235"/><path d="M20,330 C100,330 130,265 200,262 C270,258 300,300 380,290"/>
+   <path d="M20,362 C110,362 160,315 240,315 C300,315 330,342 380,333"/><path d="M160,190 C175,150 225,135 262,152"/><path d="M262,152 C250,162 248,175 260,180 M240,145 C232,158 233,168 243,172"/>`;break;
+  case 'dagger':g=`<g transform="translate(200,205) rotate(18)"><path d="M0,-160 L15,-40 L0,-26 L-15,-40Z" fill="#cfd6dc" fill-opacity=".55"/><path d="M0,-150 L0,-32"/>
+   <path d="M-48,-32 L48,-32 L42,-18 L-42,-18Z" fill="#c9a227" fill-opacity=".65"/><rect x="-9" y="-18" width="18" height="74" rx="3" fill="#5a3826" fill-opacity=".6"/>
+   <circle cy="66" r="13" fill="${R}" fill-opacity=".75"/><path d="M-9,0 L9,8 M-9,16 L9,24 M-9,32 L9,40"/>
+   <path d="M15,-110 C60,-90 70,-40 40,-10" stroke-dasharray="2 6"/></g>`;break;
+  case 'moon':g=`<path d="M235,85 A115,115 0 1,0 235,315 A88,88 0 1,1 235,85Z" fill="#1a1414" fill-opacity=".18"/>
+   <path d="${star4(285,140,16)}" fill="#1a1414"/><path d="${star4(320,215,10)}" fill="#1a1414"/><path d="${star4(275,270,7)}"/><circle cx="330" cy="120" r="3" fill="#1a1414"/><circle cx="300" cy="320" r="3" fill="#1a1414"/>
+   <path d="M150,170 l0,0 M175,230 l0,0" stroke-width="7"/>`;break;
+  case 'snake':{const sp='M70,330 C140,335 120,262 190,252 C260,242 282,302 322,282 C362,262 335,200 282,190 C230,180 178,170 198,120 C212,88 252,80 270,98';
+   g=`<path d="${sp}" stroke="#1a1414" stroke-width="24"/><path d="${sp}" stroke="#3e8a4c" stroke-width="16"/><path d="${sp}" stroke="#1a1414" stroke-width="2" stroke-dasharray="4 10"/>
+   <ellipse cx="282" cy="104" rx="22" ry="15" fill="#3e8a4c" transform="rotate(30 282 104)"/><circle cx="288" cy="98" r="3" fill="#1a1414"/><path d="M302,116 l14,8 m-14,-8 l10,14" stroke="${R}" stroke-width="2.5"/>`;}break;
+  case 'geo':{let h='';for(let i=0;i<6;i++){const a1=Math.PI/3*i-Math.PI/2;h+=(i?'L':'M')+(200+120*Math.cos(a1)).toFixed(1)+','+(200+120*Math.sin(a1)).toFixed(1)}
+   let l='';for(let i=0;i<6;i++){const a1=Math.PI/3*i-Math.PI/2;l+=`M200,200 L${(200+120*Math.cos(a1)).toFixed(1)},${(200+120*Math.sin(a1)).toFixed(1)} `}
+   g=`<path d="${h}Z"/><path d="${l}" stroke-width="1.5"/><path d="M200,95 L291,253 L109,253Z"/><path d="M200,305 L109,147 L291,147Z"/><circle cx="200" cy="200" r="38" fill="#1a1414" fill-opacity=".85"/><circle cx="200" cy="200" r="160" stroke-dasharray="1 9" stroke-width="4"/>`;}break;
+  case 'swallow':g=`<g transform="translate(200,195)"><path d="M-125,-25 C-65,-65 -22,-32 0,0 C22,-34 72,-72 135,-52 C85,-32 42,0 22,22 L64,98 L20,58 L2,108 L-12,42 C-42,22 -82,0 -125,-25Z" fill="#1f3a6b" fill-opacity=".55"/>
+   <circle cx="-4" cy="10" r="17" fill="${R}" fill-opacity=".65"/><circle cx="-60" cy="-28" r="3" fill="#1a1414"/><path d="M-30,-20 C-15,-25 -5,-15 0,0"/></g>`;break;
+  case 'heart':g=`<path d="M200,320 C120,260 70,210 90,150 C105,105 165,100 200,150 C235,100 295,105 310,150 C330,210 280,260 200,320Z" fill="${R}" fill-opacity=".72"/>
+   <path d="M88,198 L312,198 L334,214 L312,230 L88,230 L66,214Z" fill="#f2e6c8"/><text x="200" y="222" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#1a1414" stroke="none" letter-spacing="3">FOREVER</text>
+   <path d="M200,150 L200,110 M180,95 l20,15 20,-15"/>`;break;}
+  return `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="${id}" cx="38%" cy="32%" r="85%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/><g fill="none" stroke="#1a1414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">${g}</g></svg>`;
+}
+const media=p=>p.img?`<img src="${p.img}" alt="">`:art(p.design,p.skin);
+
+/* ---------- données fictives ---------- */
+const ME={id:'me',name:'Alex Dumont',handle:'alex.inked',city:'Paris 11e',hue:330};
+const USERS=[
+{id:'u1',name:'Léa Marchand',handle:'lea.fineline',city:'Paris 11e',hue:340,dist:80,open:true,tags:['#fineline','#floral'],xp:2140,bio:{fr:'Fleurs, lignes fines et café noir ☕',en:'Flowers, fine lines and black coffee ☕'}},
+{id:'u2',name:'Malik Benali',handle:'malik.blackwork',city:'Paris 10e',hue:200,dist:240,open:true,artist:true,tags:['#blackwork','#geometric'],xp:3890,bio:{fr:'Tatoueur @ Atelier Noir. Flash du jeudi 🖤',en:'Tattoo artist @ Atelier Noir. Thursday flash 🖤'}},
+{id:'u3',name:'Chloé Rivière',handle:'chloe.irezumi',city:'Paris 3e',hue:20,dist:410,open:true,tags:['#japanese','#irezumi'],xp:1620,bio:{fr:'Dos complet en cours, 14 séances 😅',en:'Full back in progress, 14 sessions 😅'}},
+{id:'u4',name:'Sam Carter',handle:'samtrad',city:'London → Paris',hue:110,dist:650,open:false,tags:['#oldschool'],xp:980,bio:{fr:'Old school only. 🇬🇧🇫🇷',en:'Old school only. 🇬🇧🇫🇷'}},
+{id:'u5',name:'Inès Moreau',handle:'ines.dotwork',city:'Montreuil',hue:270,dist:900,open:true,artist:true,tags:['#dotwork','#mandala'],xp:2760,bio:{fr:'Dotwork & mandalas, sur RDV ✨',en:'Dotwork & mandalas, by appointment ✨'}},
+{id:'u6',name:'Hugo Lefèvre',handle:'hugo.ink',city:'Paris 20e',hue:50,dist:1300,open:true,tags:['#neotrad'],xp:740,bio:{fr:'3 tattoos, 0 regret.',en:'3 tattoos, 0 regrets.'}},
+{id:'u7',name:'Nora Haddad',handle:'nora.linework',city:'Paris 18e',hue:160,dist:1800,open:false,tags:['#linework'],xp:1310,bio:{fr:'Minimaliste assumée 〰️',en:'Proud minimalist 〰️'}},
+{id:'u8',name:'Tom Girard',handle:'tom.neotrad',city:'Vincennes',hue:0,dist:2300,open:true,tags:['#neotrad','#color'],xp:1880,bio:{fr:'Couleurs vives ou rien 🎨',en:'Bright colors or nothing 🎨'}}];
+const SEED_POSTS=[
+{id:'p1',u:'u1',design:'rose',skin:0,cap:{fr:'Ma première rose, signée @malik.blackwork 🌹',en:'My first rose, by @malik.blackwork 🌹'},tags:['#fineline','#floral'],likes:342,contest:true,votes:128,h:2,comments:[{u:'u3',txt:{fr:'Les feuilles sont parfaites 😍',en:'The leaves are perfect 😍'}},{u:'u6',txt:{fr:'Ça a fait mal sur l’avant-bras ?',en:'Did it hurt on the forearm?'}}]},
+{id:'p2',u:'u3',design:'wave',skin:1,cap:{fr:'Séance 9/14 : la vague est terminée 🌊',en:'Session 9/14: the wave is done 🌊'},tags:['#irezumi','#japanese'],likes:891,contest:true,votes:204,h:5,comments:[{u:'u2',txt:{fr:'Énorme travail 🔥',en:'Huge work 🔥'}}]},
+{id:'p3',u:'u2',design:'geo',skin:2,cap:{fr:'Flash dispo jeudi à l’atelier, premier arrivé premier servi.',en:'Flash available Thursday at the studio, first come first served.'},tags:['#blackwork','#geometric','#flash'],likes:512,contest:false,votes:0,h:9,comments:[]},
+{id:'p4',u:'u5',design:'mandala',skin:4,cap:{fr:'6 heures de dotwork, patience récompensée ✨',en:'6 hours of dotwork, patience rewarded ✨'},tags:['#dotwork','#mandala'],likes:677,contest:true,votes:187,h:14,comments:[{u:'u1',txt:{fr:'Hypnotique',en:'Hypnotic'}}]},
+{id:'p5',u:'u8',design:'snake',skin:0,cap:{fr:'Serpent néo-trad sur le mollet 🐍',en:'Neo-trad snake on the calf 🐍'},tags:['#neotrad','#color'],likes:233,contest:true,votes:96,h:20,comments:[]},
+{id:'p6',u:'u4',design:'swallow',skin:1,cap:{fr:'Hirondelle old school, un classique qui ne vieillit pas.',en:'Old school swallow, a timeless classic.'},tags:['#oldschool','#traditional'],likes:301,contest:true,votes:110,h:26,comments:[]},
+{id:'p7',u:'u6',design:'dagger',skin:3,cap:{fr:'Dague + rubis. Merci @malik.blackwork !',en:'Dagger + ruby. Thanks @malik.blackwork!'},tags:['#neotrad'],likes:158,contest:true,votes:74,h:31,comments:[]},
+{id:'p8',u:'u7',design:'heart',skin:4,cap:{fr:'Pour ma grand-mère 🖤',en:'For my grandma 🖤'},tags:['#oldschool','#lettering'],likes:420,contest:true,votes:142,h:40,comments:[]},
+{id:'me1',u:'me',design:'moon',skin:2,cap:{fr:'Lune & étoiles, mon tout premier 🌙',en:'Moon & stars, my very first 🌙'},tags:['#linework'],likes:87,contest:false,votes:0,h:120,comments:[]},
+{id:'me2',u:'me',design:'geo',skin:2,cap:{fr:'Deuxième pièce, avant-bras gauche.',en:'Second piece, left forearm.'},tags:['#geometric'],likes:64,contest:false,votes:0,h:300,comments:[]}];
+const CROSSED=[{u:'u3',when:{fr:'Aujourd’hui 14:32',en:'Today 2:32 PM'},where:'Rue Oberkampf'},{u:'u8',when:{fr:'Hier 18:05',en:'Yesterday 6:05 PM'},where:'Métro Bastille'},{u:'u7',when:{fr:'Mardi 12:40',en:'Tuesday 12:40 PM'},where:'Canal Saint-Martin'}];
+const BADGES=[
+{id:'first_like',e:'❤️',fr:'Premier like',en:'First like'},{id:'first_post',e:'📸',fr:'Première encre',en:'First ink'},
+{id:'voter',e:'⭐',fr:'Juré·e (10 votes)',en:'Juror (10 votes)'},{id:'social',e:'👋',fr:'Brise-glace',en:'Icebreaker'},
+{id:'commenter',e:'💬',fr:'Bavard·e (5 com.)',en:'Chatterbox (5 com.)'},{id:'streak3',e:'🔥',fr:'En feu (3 jours)',en:'On fire (3 days)'},
+{id:'lvl3',e:'🏅',fr:'Niveau 3',en:'Level 3'},{id:'champion',e:'🏆',fr:'Champion·ne',en:'Champion'}];
+const QUESTS=[{id:'like',e:'❤️',goal:3,xp:10},{id:'vote',e:'⭐',goal:5,xp:15},{id:'comment',e:'💬',goal:1,xp:10},{id:'wave',e:'👋',goal:1,xp:20},{id:'post',e:'📸',goal:1,xp:25}];
+
+/* ---------- état + persistance ---------- */
+const KEY='inkmate_demo_v1';
+function fresh(){return{lang:(navigator.language||'fr').startsWith('fr')?'fr':'en',tab:'feed',xp:60,streak:0,lastVisit:null,badges:[],
+ stats:{likes:0,posts:0,votes:0,waves:0,comments:0},liked:[],votedPosts:[],duels:[],following:['u2'],open:false,
+ posts:JSON.parse(JSON.stringify(SEED_POSTS)),q:{date:null,p:{},claimed:[]},
+ convos:{u2:[{f:'them',x:{fr:'Salut ! Merci pour le partage de ta rose 🙏',en:'Hey! Thanks for sharing your rose 🙏'}}]},unread:1}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- utilitaires ---------- */
+const userOf=id=>id==='me'?{...ME,name:S.lang==='fr'?ME.name:ME.name}:USERS.find(u=>u.id===id);
+const postOf=id=>S.posts.find(p=>p.id===id);
+const initials=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+function avatar(u,s,cls){return `<div class="av ${cls||''}" style="width:${s}px;height:${s}px;font-size:${s*.38}px;background:linear-gradient(135deg,hsl(${u.hue},65%,55%),hsl(${(u.hue+45)%360},70%,35%))">${initials(u.name)}</div>`}
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'k':n;
+const ago=h=>h<1?t('justNow'):h<24?t('hAgo',{n:h}):t('dAgo',{n:Math.floor(h/24)});
+const distTxt=m=>m<1000?t('mAway',{n:Math.round(m/10)*10}):t('km',{n:(m/1000).toFixed(1)});
+const need=l=>50*l*(l-1);
+function lvl(x){let l=1;while(x>=need(l+1))l++;return l}
+const lvlTitle=l=>T[S.lang].lv[Math.min(l-1,6)];
+
+/* ---------- gamification ---------- */
+function toast(msg,kind){const d=document.createElement('div');d.className='toast '+(kind||'');d.innerHTML=msg;$('toasts').appendChild(d);setTimeout(()=>d.remove(),2800)}
+function addXP(n){const before=lvl(S.xp);S.xp+=n;toast('+'+n+' XP','xp');const after=lvl(S.xp);
+ if(after>before)setTimeout(()=>toast(t('levelUp',{l:after,t:lvlTitle(after)}),'lv'),500);checkBadges();save();renderHeader()}
+function quest(id){if(!S.q.p[id])S.q.p[id]=0;S.q.p[id]++;const q=QUESTS.find(x=>x.id===id);
+ if(q&&S.q.p[id]===q.goal&&!S.q.claimed.includes(id))setTimeout(()=>toast(t('questDone',{q:t('q_'+id)})),700);save();renderHeader()}
+function checkBadges(){const c={first_like:S.stats.likes>=1,first_post:S.stats.posts>=1,voter:S.stats.votes>=10,social:S.stats.waves>=1,commenter:S.stats.comments>=5,streak3:S.streak>=3,lvl3:lvl(S.xp)>=3};
+ for(const k in c)if(c[k]&&!S.badges.includes(k)){S.badges.push(k);const b=BADGES.find(x=>x.id===k);setTimeout(()=>toast(t('badgeNew',{b:b.e+' '+b[S.lang]})),1100)}}
+const claimable=()=>QUESTS.filter(q=>(S.q.p[q.id]||0)>=q.goal&&!S.q.claimed.includes(q.id)).length;
+function claim(id){const q=QUESTS.find(x=>x.id===id);if(S.q.claimed.includes(id))return;S.q.claimed.push(id);addXP(q.xp);openQuests()}
+function daily(){const today=new Date().toDateString();
+ if(S.q.date!==today)S.q={date:today,p:{},claimed:[]};
+ if(S.lastVisit===today)return;
+ const y=new Date(Date.now()-864e5).toDateString();S.streak=S.lastVisit===y?S.streak+1:1;S.lastVisit=today;save();
+ const reward=10+5*Math.min(S.streak,7);
+ setTimeout(()=>{openSheet(`<h3>${t('dailyT')}</h3><p class="sub">${t('dailyS',{n:S.streak})}</p>${weekHTML()}
+  <button class="btn" onclick="addXP(${reward});checkBadges();closeSheet()">${t('dailyBtn',{n:reward})}</button>`)},600)}
+function weekHTML(){const k=((S.streak-1)%7)+1;let h='<div class="week">';
+ for(let i=1;i<=7;i++)h+=`<div class="${i<=k?'done':''} ${i===k?'today':''}"><span>${i<=k?'🔥':i===7?'🎁':''}</span>${S.lang==='fr'?'J':'D'}${i}</div>`;return h+'</div>'}
+
+/* ---------- en-tête + navigation ---------- */
+const $=id=>document.getElementById(id);
+function renderHeader(){const l=lvl(S.xp);const unread=S.unread||0;
+ $('hdr').innerHTML=`<div class="logo" onclick="go('feed')">Ink<span>mate</span></div>
+ <button class="chip" onclick="openQuests()">🔥 ${S.streak} <span class="mut">|</span> ⭐ ${t('level').slice(0,3)}. ${l}${claimable()?'<span class="dot"></span>':''}</button>
+ <button class="iconbtn" onclick="go('messages')">${ico('chat')}${unread?`<span class="badge-n">${unread}</span>`:''}</button>
+ <button class="lang" onclick="setLang()">${S.lang==='fr'?'EN':'FR'}</button>`}
+function renderNav(){const tabs=[['feed','home'],['contest','trophy'],['post','plus'],['nearby','radar'],['profile','user']];
+ $('nav').innerHTML=tabs.map(([k,i])=>k==='post'?`<button onclick="openNew()"><span class="plus">${ico('plus')}</span></button>`:
+ `<button class="${S.tab===k?'on':''}" onclick="go('${k}')">${ico(i,S.tab===k&&i!=='radar')}${t(k)}</button>`).join('')}
+let timer=null;
+function go(tab,arg){S.tab=tab;save();clearInterval(timer);const m=$('main');m.scrollTop=0;
+ ({feed:renderFeed,contest:renderContest,nearby:renderNearby,profile:renderProfile,messages:renderMessages,chat:()=>renderChat(arg)})[tab]();renderNav();renderHeader()}
+function setLang(){S.lang=S.lang==='fr'?'en':'fr';document.documentElement.lang=S.lang;$('demoNote').textContent=t('demo');save();closeSheet();go(S.tab==='chat'?'messages':S.tab)}
+
+/* ---------- FIL ---------- */
+function postCard(p){const u=userOf(p.u),liked=S.liked.includes(p.id),voted=S.votedPosts.includes(p.id);
+ return `<article class="post"><div class="ph"><div onclick="openUser('${u.id}')">${avatar(u,36,u.open?'ring':'')}</div>
+ <div class="phi" onclick="openUser('${u.id}')"><b>${esc(u.handle)}${u.artist?'<span class="pro">PRO</span>':''}</b><small>${esc(u.city)}</small></div>
+ ${p.contest?`<span class="tag-contest">🏆 ${t('inContest')}</span>`:''}</div>
+ <div class="media" onclick="tapMedia('${p.id}',this)">${media(p)}<div class="burst">${ico('heart',1)}</div></div>
+ <div class="acts"><button id="lk-${p.id}" class="${liked?'on':''}" onclick="like('${p.id}')">${ico('heart',liked)}</button>
+ <button onclick="openComments('${p.id}')">${ico('comment')}</button><button onclick="share()">${ico('send')}</button>
+ ${p.contest&&p.u!=='me'?`<button class="votebtn ${voted?'on':''}" onclick="votePost('${p.id}')">${ico('star',voted)} ${voted?t('voted'):t('vote')}</button>`:''}</div>
+ <div class="pb"><b id="lc-${p.id}">${fmt(p.likes+(liked?1:0))} ${t('likes')}</b><p><b>${esc(u.handle)}</b> ${esc(tr(p.cap))} <span class="tags">${p.tags.map(esc).join(' ')}</span></p>
+ ${p.comments.length?`<a onclick="openComments('${p.id}')">${t('seeComments',{n:p.comments.length})}</a>`:''}<small>${ago(p.h)}</small></div></article>`}
+function renderFeed(){const entries=S.posts.filter(p=>p.contest).length;
+ const st=USERS.map(u=>`<div class="story-it" onclick="openUser('${u.id}')">${avatar(u,58,u.open?'ring':'story')}<span>${esc(u.handle)}</span></div>`).join('');
+ $('main').innerHTML=`<div class="stories"><div class="story-it" onclick="openNew()"><div class="av" style="width:58px;height:58px;background:var(--card2);border:2px dashed var(--line)">${ico('plus')}</div><span>${t('you')}</span></div>${st}</div>
+ <div class="banner" onclick="go('contest')"><div class="big">🏆</div><div><b>${t('bannerT')}</b><small>${t('bannerS',{th:t('theme'),n:entries})}</small></div><div class="go">${t('bannerGo')}</div></div>
+ ${S.posts.filter(p=>p.u!=='me'||p.h<1).sort((a,b)=>a.h-b.h).map(postCard).join('')}`}
+let lastTap={};
+function tapMedia(id,el){const n=Date.now();if(n-(lastTap[id]||0)<320){if(!S.liked.includes(id))like(id);const b=el.querySelector('.burst');b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}lastTap[id]=n}
+function like(id){const p=postOf(id);const i=S.liked.indexOf(id);
+ if(i>=0)S.liked.splice(i,1);else{S.liked.push(id);if(!S.likedOnce)S.likedOnce=[];if(!S.likedOnce.includes(id)){S.likedOnce.push(id);S.stats.likes++;addXP(2);quest('like')}}
+ save();const b=$('lk-'+id),c=$('lc-'+id),on=S.liked.includes(id);
+ if(b){b.className=on?'on pop':'';b.innerHTML=ico('heart',on)}if(c)c.textContent=fmt(p.likes+(on?1:0))+' '+t('likes')}
+function votePost(id){if(S.votedPosts.includes(id))return;const p=postOf(id);p.votes++;S.votedPosts.push(id);S.stats.votes++;addXP(3);quest('vote');if(S.tab==='feed')renderFeed();else go(S.tab)}
+function share(){try{navigator.clipboard.writeText('https://inkmate.app/p/demo')}catch(e){}toast(t('shared'))}
+
+/* ---------- COMMENTAIRES ---------- */
+function openComments(id){const p=postOf(id);
+ const list=p.comments.length?p.comments.map(c=>{const u=userOf(c.u);return `<div class="cm">${avatar(u,30)}<div><b>${esc(u.handle)}</b>${esc(tr(c.txt))}</div></div>`}).join(''):`<p class="mut" style="padding:14px 0">${t('noComments')}</p>`;
+ openSheet(`<h3>${t('comments')}<button onclick="closeSheet()">${ico('close')}</button></h3>${list}
+ <div class="composer" style="padding:12px 0 0;border:0"><input id="cmIn" placeholder="${t('addComment')}" onkeydown="if(event.key==='Enter')addComment('${id}')"><button onclick="addComment('${id}')">${ico('send')}</button></div>`)}
+function addComment(id){const v=$('cmIn').value.trim();if(!v)return;postOf(id).comments.push({u:'me',txt:v});S.stats.comments++;addXP(5);quest('comment');save();openComments(id);if(S.tab==='feed')renderFeed()}
+
+/* ---------- CONCOURS ---------- */
+function contestEnd(){const d=new Date(),e=new Date(d);e.setDate(d.getDate()+((7-d.getDay())%7));e.setHours(20,0,0,0);if(e<=d)e.setDate(e.getDate()+7);return e}
+function cdHTML(){let s=Math.max(0,Math.floor((contestEnd()-new Date())/1000));const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);s%=60;
+ return [[D,'d'],[H,'h'],[M,'m'],[s,'s']].map(([v,k])=>`<div><b>${String(v).padStart(2,'0')}</b><small>${t(k)}</small></div>`).join('')}
+let pair=null;
+function nextPair(){const c=S.posts.filter(p=>p.contest&&p.u!=='me');const all=[];
+ for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){const k=c[i].id+'|'+c[j].id;if(!S.duels.includes(k))all.push([c[i],c[j],k])}
+ pair=all.length?all[Math.floor(Math.random()*all.length)]:null}
+function duelHTML(){if(!pair)return `<div class="empty"><span class="e">🏁</span>${t('duelDone')}</div>`;
+ return `<div class="duel" id="duel">${pair.slice(0,2).map((p,i)=>`<div class="media" id="d${i}" onclick="duelVote(${i})">${media(p)}<span class="who">@${esc(userOf(p.u).handle)}</span><div class="pct"></div></div>`).join('')}<div class="vs">VS</div></div>`}
+function duelVote(i){if(!pair||$('duel').dataset.lock)return;$('duel').dataset.lock=1;const w=pair[i];w.votes++;S.duels.push(pair[2]);S.stats.votes++;
+ const a=pair[0].votes,b=pair[1].votes,pa=Math.round(a/(a+b)*100);
+ [0,1].forEach(k=>{const el=$('d'+k);el.classList.add('show');el.querySelector('.pct').textContent=(k?100-pa:pa)+'%'});$('d'+i).classList.add('win');
+ addXP(3);quest('vote');save();setTimeout(()=>{nextPair();$('duelBox').innerHTML=duelHTML();$('lbBox').innerHTML=lbHTML()},1100)}
+function lbHTML(){return S.posts.filter(p=>p.contest).sort((a,b)=>b.votes-a.votes).slice(0,5).map((p,i)=>{const u=userOf(p.u);
+ return `<div class="lb ${p.u==='me'?'me':''}"><div class="rk">${['🥇','🥈','🥉'][i]||i+1}</div><div class="th">${media(p)}</div><div class="nm">@${esc(u.handle)}<small>${p.tags.slice(0,2).map(esc).join(' ')}</small></div><div class="sc">${t('votesN',{n:p.votes})}</div></div>`}).join('')}
+function membersHTML(){const arr=USERS.map(u=>({u,xp:u.xp})).concat([{u:{...ME,handle:ME.handle},xp:S.xp,me:1}]).sort((a,b)=>b.xp-a.xp);
+ return arr.slice(0,5).concat(arr.slice(0,5).some(x=>x.me)?[]:[arr.find(x=>x.me)]).map((x,i)=>{const r=arr.indexOf(x)+1;
+ return `<div class="lb ${x.me?'me':''}"><div class="rk">${r}</div>${avatar(x.u,38)}<div class="nm">${x.me?t('you'):'@'+esc(x.u.handle)}<small>${t('level')} ${lvl(x.xp)} · ${lvlTitle(lvl(x.xp))}</small></div><div class="sc">${fmt(x.xp)} XP</div></div>`}).join('')}
+function renderContest(){nextPair();
+ $('main').innerHTML=`<div class="sec"><div class="h2">🏆 ${t('bannerT')}</div><div class="sub">${t('bannerS',{th:'<b style="color:var(--gold)">'+t('theme')+'</b>',n:S.posts.filter(p=>p.contest).length})}</div>
+ <div class="card"><small class="mut">${t('endsIn')}</small><div class="cd" id="cd">${cdHTML()}</div></div>
+ <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:4px"><b>⚔️ ${t('duelT')}</b><span class="xpb">${S.q.p.vote||0}/5 ⭐</span></div><p class="sub" style="margin-bottom:10px">${t('duelS')}</p><div id="duelBox">${duelHTML()}</div></div>
+ <div class="card"><b>${t('prizes')}</b><div class="prize" style="margin-top:8px"><div>${t('prize1')}</div><div>${t('prize2')}</div><div>${t('prize3')}</div><div>${t('prize4')}</div></div></div>
+ <div class="card"><b>${t('lbT')}</b><div id="lbBox" style="margin-top:6px">${lbHTML()}</div></div>
+ <button class="btn" onclick="openNew(true)">📸 ${t('submitMine')}</button>
+ <div class="card" style="margin-top:12px"><b>${t('lbMembers')}</b><div style="margin-top:6px">${membersHTML()}</div></div></div>`;
+ timer=setInterval(()=>{const c=$('cd');if(c)c.innerHTML=cdHTML()},1000)}
+
+/* ---------- AUTOUR (rencontres dans la rue) ---------- */
+function hashAng(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%360;return h}
+function renderNearby(){const near=USERS.filter(u=>u.open).sort((a,b)=>a.dist-b.dist);
+ let body;
+ if(!S.open){body=`<div class="empty"><span class="e">📡</span>${t('activeOff')}<br><br><button class="btn" onclick="toggleOpen()">${t('activate')}</button></div>`}
+ else{const dots=near.map((u,n)=>{const a=(n*137.5+hashAng(u.id)/6)*Math.PI/180,r=18+Math.min(u.dist/2500,1)*120;
+   return `<div class="pd" style="left:${150+r*Math.cos(a)}px;top:${150+r*Math.sin(a)}px" onclick="openUser('${u.id}')">${avatar(u,34,'ring')}</div>`}).join('');
+  body=`<div class="radar"><div class="rg" style="width:100px;height:100px"></div><div class="rg" style="width:200px;height:200px"></div><div class="rg" style="width:290px;height:290px"></div>
+   <div class="sweep"></div><span class="lbl" style="top:98px">500 m</span><span class="lbl" style="top:48px">1,5 km</span>${dots}<div class="meDot"></div></div>
+   <div class="card"><b>${t('nearbyList')}</b>${near.map(personRow).join('')}</div>`}
+ $('main').innerHTML=`<div class="sec"><div class="h2">${t('meetT')}</div><div class="sub">${t('meetS')}</div>
+ <div class="card row"><div style="flex:1"><b>${t('meetMode')}</b><div class="mut" style="font-size:12px;margin-top:2px">${S.open?t('meetOn'):t('meetOff')}</div></div><button class="toggle ${S.open?'on':''}" onclick="toggleOpen()"></button></div>
+ ${body}
+ <div class="card"><b>👀 ${t('crossed')}</b><p class="sub" style="margin:4px 0 0">${t('crossedS')}</p>
+ ${CROSSED.map(c=>{const u=userOf(c.u);return `<div class="person" onclick="openUser('${u.id}')">${avatar(u,44)}<div class="inf"><b>${esc(u.handle)}</b><small>📍 ${esc(c.where)} · ${tr(c.when)}</small></div><span class="dist">${ico('chat')}</span></div>`}).join('')}</div>
+ <div class="safety">🛡️<span>${t('safety')}</span></div></div>`}
+function personRow(u){const w=S.convos[u.id];return `<div class="person" onclick="openUser('${u.id}')">${avatar(u,44,'ring')}<div class="inf"><b>${esc(u.handle)}${u.artist?'<span class="pro">PRO</span>':''}</b><small>${u.tags.join(' ')} · ${esc(tr(u.bio))}</small></div>
+ <div style="text-align:right"><div class="dist">${distTxt(u.dist)}</div><button class="btn sm ${w?'ghost':''}" style="margin-top:4px" onclick="event.stopPropagation();wave('${u.id}')">${w?t('waved'):t('wave')}</button></div></div>`}
+function toggleOpen(){S.open=!S.open;save();renderNearby()}
+function wave(id){if(S.convos[id])return go('chat',id);sendMsg(id,t('waveMsg'));if(S.tab==='nearby')renderNearby()}
+
+/* ---------- FICHE PERSONNE ---------- */
+function openUser(id){if(id==='me')return go('profile');const u=userOf(id),fol=S.following.includes(id);
+ const ps=S.posts.filter(p=>p.u===id);
+ openSheet(`<h3><span></span><button onclick="closeSheet()">${ico('close')}</button></h3>
+ <div class="row" style="gap:14px">${avatar(u,72,u.open?'ring':'')}<div style="flex:1"><div style="font-size:18px;font-weight:800">${esc(u.name)}</div><div class="mut">@${esc(u.handle)}${u.artist?' · '+t('artist'):''}</div>
+ <div class="mut" style="font-size:12px;margin-top:3px">${ico('pin').replace('class="i"','class="i" style="width:13px;height:13px;vertical-align:-2px"')} ${esc(u.city)}${u.open?' · <span style="color:var(--grn)">'+distTxt(u.dist)+'</span>':''}</div></div></div>
+ <p style="margin:12px 0 4px;font-size:14px">${esc(tr(u.bio))}</p><div class="pills">${u.tags.map(x=>`<span class="pill">${x}</span>`).join('')}<span class="pill">${t('level')} ${lvl(u.xp)}</span></div>
+ <div class="row" style="margin:10px 0 14px"><button class="btn ${fol?'ghost':''}" onclick="follow('${id}')">${fol?t('following'):t('follow')}</button><button class="btn ghost" onclick="closeSheet();wave('${id}')">${S.convos[id]?t('message'):t('wave')}</button></div>
+ ${ps.length?`<div class="grid" style="border-radius:12px;overflow:hidden;margin-bottom:14px">${ps.map(p=>`<div>${media(p)}${p.contest?'<span class="tr">🏆</span>':''}</div>`).join('')}</div>`:''}
+ <b>💡 ${t('ice')}</b><div style="margin-top:8px">${[0,1,2,3].map(i=>`<button class="ice" onclick="ice('${id}',${i})">${t('ice'+i)}</button>`).join('')}</div>`)}
+function follow(id){const i=S.following.indexOf(id);if(i>=0)S.following.splice(i,1);else{S.following.push(id);addXP(2)}save();openUser(id)}
+function ice(id,i){closeSheet();sendMsg(id,t('ice'+i))}
+
+/* ---------- MESSAGES ---------- */
+function sendMsg(id,txt){const first=!S.convos[id];if(first)S.convos[id]=[];S.convos[id].push({f:'me',x:txt});
+ if(first){S.stats.waves++;addXP(10);quest('wave')}save();go('chat',id);
+ setTimeout(()=>{const m=document.querySelector('.msgs');if(m&&S.tab==='chat'){m.insertAdjacentHTML('beforeend',`<div class="typing" id="typ">${esc(userOf(id).handle)} ${t('typing')}</div>`);m.scrollTop=1e5}},700);
+ setTimeout(()=>{const r=Math.floor(Math.random()*4);const rep={fr:T.fr['reply'+r].replace('{a}','@malik.blackwork'),en:T.en['reply'+r].replace('{a}','@malik.blackwork')};
+  S.convos[id].push({f:'them',x:rep});if(S.tab==='chat')renderChat(id);else{S.unread=(S.unread||0)+1;renderHeader()}save()},2200)}
+function renderMessages(){const ids=Object.keys(S.convos);S.unread=0;save();
+ $('main').innerHTML=`<div class="sec" style="padding-bottom:4px"><div class="h2">${t('messages')}</div></div>`+(ids.length?ids.map(id=>{const u=userOf(id),l=S.convos[id][S.convos[id].length-1];
+  return `<div class="conv" onclick="go('chat','${id}')">${avatar(u,52,u.open?'ring':'')}<div class="inf"><b>${esc(u.handle)}</b><small>${l.f==='me'?t('you')+' : ':''}${esc(tr(l.x))}</small></div></div>`}).join(''):`<div class="empty"><span class="e">💬</span>${t('noConvos')}</div>`)}
+function renderChat(id){const u=userOf(id);
+ $('main').innerHTML=`<div class="chat"><div class="chat-h"><button onclick="go('messages')">${ico('back')}</button>${avatar(u,36,u.open?'ring':'')}<div style="flex:1;cursor:pointer" onclick="openUser('${id}')"><b>${esc(u.handle)}</b><div class="mut" style="font-size:12px">${u.open?distTxt(u.dist):esc(u.city)}</div></div></div>
+ <div class="msgs">${S.convos[id].map(m=>`<div class="bub ${m.f}">${esc(tr(m.x))}</div>`).join('')}</div>
+ <div class="composer"><input id="chIn" placeholder="${t('typeMsg')}" onkeydown="if(event.key==='Enter')chatSend('${id}')"><button onclick="chatSend('${id}')">${ico('send')}</button></div></div>`;
+ const m=document.querySelector('.msgs');m.scrollTop=1e5}
+function chatSend(id){const v=$('chIn').value.trim();if(v)sendMsg(id,v)}
+
+/* ---------- PROFIL ---------- */
+function renderProfile(){const l=lvl(S.xp),lo=need(l),hi=need(l+1),pct=Math.round((S.xp-lo)/(hi-lo)*100);const mine=S.posts.filter(p=>p.u==='me').sort((a,b)=>a.h-b.h);
+ $('main').innerHTML=`<div class="prof">${avatar(ME,82,S.open?'ring':'story')}<div class="stats"><div><b>${mine.length}</b><small>${t('posts')}</small></div><div><b>1,2k</b><small>${t('followers')}</small></div><div><b>${S.stats.votes}</b><small>${t('votesS')}</small></div></div></div>
+ <div style="padding:0 14px 10px"><b>${ME.name}</b> <span class="mut">@${ME.handle}</span><div class="mut" style="font-size:13px">${ME.city} · #linework #geometric</div></div>
+ <div class="sec" style="padding-top:0">
+ <div class="card" onclick="openQuests()" style="cursor:pointer"><div class="row" style="justify-content:space-between"><b>${t('level')} ${l} · ${lvlTitle(l)}</b><span class="xpb">${S.xp} XP</span></div>
+ <div class="bar"><i style="width:${pct}%"></i></div><div class="row" style="justify-content:space-between;font-size:12px" ><span class="mut">${t('nextLevel',{n:hi-S.xp,l:l+1})}</span><span>🔥 ${S.streak} ${t('days')}</span></div></div>
+ <div class="card"><b>${t('badges')}</b><div class="badges" style="margin-top:10px">${BADGES.map(b=>`<div class="bdg ${S.badges.includes(b.id)?'':'lock'}" onclick="toast('${b.e} ${esc(b[S.lang]).replace(/'/g,'&#39;')}')"><span class="e">${b.e}</span>${b[S.lang]}</div>`).join('')}</div></div>
+ <b style="display:block;margin:4px 0 8px">${t('myInk')}</b></div>
+ <div class="grid">${mine.map(p=>`<div onclick="openComments('${p.id}')">${media(p)}${p.contest?'<span class="tr">🏆</span>':''}</div>`).join('')}<div onclick="openNew()" style="display:grid;place-items:center;background:var(--card);color:var(--mut)">${ico('plus')}</div></div>
+ <div class="sec"><div class="card"><b>${t('settings')}</b>
+ <div class="row" style="justify-content:space-between;margin-top:10px"><span>${t('language')}</span><button class="btn sm ghost" onclick="setLang()">${S.lang==='fr'?'Français → English':'English → Français'}</button></div>
+ <div class="row" style="justify-content:space-between;margin-top:10px"><span>${t('meetMode')}</span><button class="toggle ${S.open?'on':''}" onclick="S.open=!S.open;save();renderProfile()"></button></div>
+ <button class="btn ghost" style="margin-top:14px" onclick="resetDemo()">${t('reset')}</button></div></div>`}
+function resetDemo(){try{localStorage.removeItem(KEY)}catch(e){}S=fresh();boot()}
+
+/* ---------- DÉFIS ---------- */
+function openQuests(){const l=lvl(S.xp),lo=need(l),hi=need(l+1);
+ openSheet(`<h3>${t('questsT')}<button onclick="closeSheet()">${ico('close')}</button></h3><p class="sub">${t('questsS')}</p>
+ <div class="card"><div class="row" style="justify-content:space-between"><b>${t('level')} ${l} · ${lvlTitle(l)}</b><span class="xpb">${S.xp}/${hi} XP</span></div><div class="bar"><i style="width:${Math.round((S.xp-lo)/(hi-lo)*100)}%"></i></div>
+ <div class="row" style="justify-content:space-between;margin-top:6px"><b>🔥 ${t('streak')} : ${S.streak} ${t('days')}</b></div>${weekHTML()}</div>
+ ${QUESTS.map(q=>{const p=Math.min(S.q.p[q.id]||0,q.goal),done=p>=q.goal,cl=S.q.claimed.includes(q.id);
+ return `<div class="quest"><div class="e">${q.e}</div><div class="inf"><div>${t('q_'+q.id)}</div><div class="bar"><i style="width:${p/q.goal*100}%"></i></div><small class="mut">${p}/${q.goal}</small></div>
+ ${cl?`<span class="mut" style="font-size:12px">✓ ${t('claimed')}</span>`:done?`<button class="btn sm" onclick="claim('${q.id}')">${t('claim')} +${q.xp}</button>`:`<span class="xpb">+${q.xp} XP</span>`}</div>`}).join('')}`)}
+
+/* ---------- NOUVELLE PUBLICATION ---------- */
+let NP={};
+function openNew(contest){NP={img:null,design:DESIGNS[Math.floor(Math.random()*DESIGNS.length)],skin:Math.floor(Math.random()*5),contest:contest!==false};
+ if(contest===undefined)NP.contest=false;if(contest===true)NP.contest=true;drawNew()}
+function drawNew(){const cap=$('np-cap')?$('np-cap').value:'',tags=$('np-tags')?$('np-tags').value:'';
+ openSheet(`<h3>${t('newPost')}<button onclick="closeSheet()">${ico('close')}</button></h3>
+ <label class="upload"><input type="file" accept="image/*" onchange="pickFile(this)">${NP.img?`<img src="${NP.img}">`:art(NP.design,NP.skin)}<span class="hint">📷 ${t('addPhoto')}</span></label>
+ <small class="mut">${t('orDemo')}</small><div class="designs" style="margin-top:6px">${DESIGNS.map(d=>`<div class="${!NP.img&&NP.design===d?'on':''}" onclick="NP.img=null;NP.design='${d}';drawNew()">${art(d,NP.skin)}</div>`).join('')}</div>
+ <textarea class="field" id="np-cap" rows="3" placeholder="${t('capPh')}">${esc(cap)}</textarea>
+ <input class="field" id="np-tags" placeholder="${t('tagsPh')}" value="${esc(tags)}">
+ <label class="chk"><input type="checkbox" id="np-contest" ${NP.contest?'checked':''} onchange="NP.contest=this.checked"> 🏆 ${t('enter')}</label>
+ <button class="btn" onclick="publish()">${t('publish')}</button>`)}
+function pickFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{
+ const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ NP.img=c.toDataURL('image/jpeg',.8);drawNew()};im.src=e.target.result};r.readAsDataURL(f)}
+function publish(){const cap=$('np-cap').value.trim(),tags=($('np-tags').value.match(/#[\wÀ-ÿ]+/g)||['#tattoo']);
+ const p={id:'m'+Date.now(),u:'me',design:NP.design,skin:NP.skin,img:NP.img,cap:cap||'🖤',tags,likes:0,contest:NP.contest,votes:0,h:0,comments:[]};
+ S.posts.unshift(p);S.stats.posts++;closeSheet();addXP(25);quest('post');toast(t('posted'));save();go(NP.contest?'contest':'feed')}
+
+/* ---------- feuille modale ---------- */
+function openSheet(html){$('sheetC').innerHTML=html;$('ov').classList.add('on');$('sheet').classList.add('on')}
+function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on')}
+
+/* ---------- démarrage ---------- */
+function boot(){document.documentElement.lang=S.lang;$('demoNote').textContent=t('demo');
+ const now=new Date();$('clock').textContent=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+ closeSheet();daily();go(['feed','contest','nearby','profile','messages'].includes(S.tab)?S.tab:'feed')}
+boot();
+</script>
+</body>
+</html>

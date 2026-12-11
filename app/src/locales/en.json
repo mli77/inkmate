@@ -1,0 +1,59 @@
+{
+  "tabs": { "feed": "Feed", "contest": "Contest", "post": "Post", "nearby": "Nearby", "profile": "Profile" },
+  "common": { "cancel": "Cancel", "error": "Oops", "you": "You", "send": "Send", "loading": "Loading…", "level": "Level", "lvl": "Lv." },
+  "time": { "justNow": "just now", "hoursAgo": "{{n}}h ago", "daysAgo": "{{n}}d ago" },
+  "auth": {
+    "tagline": "The tattooed community",
+    "email": "Email", "password": "Password", "username": "Username (a-z, 0-9, . _)",
+    "signIn": "Sign in", "signUp": "Create account",
+    "toSignUp": "No account yet? Sign up", "toSignIn": "Already registered? Sign in",
+    "checkEmail": "Check your inbox to confirm your account.",
+    "demo": "Local demo: alex@demo.inkmate.app / demo1234"
+  },
+  "feed": {
+    "likes": "{{count}} likes", "seeComments": "View all {{count}} comments", "vote": "Vote", "inContest": "Contest",
+    "bannerTitle": "Contest of the week", "bannerSub": "Theme: {{theme}}", "bannerGo": "Vote", "empty": "No posts yet."
+  },
+  "contest": {
+    "title": "Contest of the week", "theme": "Theme: {{theme}}", "endsIn": "Voting ends in",
+    "d": "days", "h": "hours", "m": "min", "s": "sec",
+    "duel": "Duel", "duelSub": "Tap the tattoo you prefer. +3 XP per vote.",
+    "duelDone": "You've judged every available duel! Come back later for new entries 🔥",
+    "leaderboard": "Contest leaderboard", "members": "Top members", "wins": "{{count}} votes",
+    "submit": "Enter my tattoo", "none": "No contest running. The next one is coming soon!",
+    "prizes": "Rewards", "prize1": "🥇 Champion badge + 1000 XP", "prize2": "🥈 500 XP", "prize3": "🥉 250 XP"
+  },
+  "post": {
+    "title": "New post", "pick": "Choose a photo", "camera": "Take a photo", "orDemo": "Or a demo design:",
+    "caption": "Tell the story behind this tattoo…", "tags": "#fineline #floral #blackwork",
+    "enter": "Enter the “{{theme}}” contest", "publish": "Post (+20 XP)", "published": "Posted! 🎉",
+    "needImage": "Pick a photo or a design."
+  },
+  "comments": { "title": "Comments", "placeholder": "Add a comment…", "empty": "Be the first to comment ✍️" },
+  "nearby": {
+    "title": "Meet on the street", "sub": "Spot tattooed people around you who are open to chat, and break the ice.",
+    "meetMode": "Meet mode", "on": "Visible to people nearby", "off": "Hidden — turn it on to appear on the radar",
+    "list": "Nearby and open to chat", "empty": "Nobody in meet mode around you right now.",
+    "permission": "Without location access, the radar can't work.",
+    "safety": "Your location is rounded (±100 m), never shown live, and erased as soon as you turn off meet mode. You can block or report anyone. Meet in public places.",
+    "wave": "Wave 👋", "refresh": "Refresh"
+  },
+  "user": {
+    "follow": "Follow", "following": "Following", "message": "Message", "icebreakers": "💡 Icebreakers",
+    "ice0": "Love your tattoo! Who did it?", "ice1": "How many sessions did it take?",
+    "ice2": "We crossed paths earlier, your tattoo caught my eye 👀", "ice3": "Know a good studio around here?",
+    "waveMsg": "👋 Hey! Saw you on the radar, love your style!",
+    "artist": "Tattoo artist", "more": "More options", "block": "Block", "report": "Report",
+    "blocked": "User blocked.", "reported": "Thanks, our team will review this report.",
+    "reportReason": "Inappropriate behaviour"
+  },
+  "messages": { "title": "Messages", "empty": "No conversations yet. Head to “Nearby” to approach someone!", "placeholder": "Write a message…" },
+  "profile": {
+    "posts": "Posts", "followers": "Followers", "votes": "Votes", "badges": "Badges", "myInk": "My tattoos",
+    "nextLevel": "{{n}} XP to level {{l}}", "streak": "🔥 {{count}} days", "settings": "Settings",
+    "language": "Language", "switchLang": "English → Français", "signOut": "Sign out", "quests": "Daily challenges"
+  },
+  "quests": { "title": "Daily challenges", "sub": "Complete challenges to earn XP. They reset every day.", "claim": "Claim +{{xp}}", "claimed": "✓ Claimed" },
+  "xp": { "gain": "+{{n}} XP", "levelUp": "🎉 Level {{l}}: {{title}}!", "daily": "Welcome back! {{count}}-day streak · +{{n}} XP 🔥" },
+  "levels": ["Rookie", "Apprentice", "Inked", "Collector", "Artist", "Master", "Legend"]
+}

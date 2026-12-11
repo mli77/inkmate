@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Inkmate",
+    "slug": "inkmate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.inkmate.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0e0d0f",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "app.inkmate.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-sqlite",
+      "expo-localization",
+      "expo-image",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Inkmate utilise ta position approximative (±100 m) pour te montrer les personnes tatouées autour de toi, uniquement quand le mode rencontre est activé."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Inkmate a besoin d'accéder à tes photos pour publier tes tatouages.",
+          "cameraPermission": "Inkmate a besoin de l'appareil photo pour photographier tes tatouages."
+        }
+      ]
+    ],
+    "scheme": "inkmate",
+    "backgroundColor": "#0e0d0f",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
